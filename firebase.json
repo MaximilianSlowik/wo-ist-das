@@ -1,0 +1,7 @@
+{
+  "database": { "rules": "database.rules.json" },
+  "hosting": {
+    "public": "handy",
+    "headers": [{ "source": "**/*.@(html|js)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }]
+  }
+}

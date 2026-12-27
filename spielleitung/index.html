@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Wo ist das? Spielleitung</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Familjen;src:url(../handy/lib/schrift.woff2) format("woff2");font-weight:400 700}
+:root{color-scheme:dark;--bg:#053b44;--ink:#fff;--soft:#b9dadd;--line:#2a6570;--a:#ff7a5c;--b:#ffd23f;--c:#4fd6c4;--d:#c3adff;--dark:#04262c}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 Familjen,system-ui,sans-serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}h1,h2,p{margin:0}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.k0{background:var(--a)}.k1{background:var(--b)}.k2{background:var(--c)}.k3{background:var(--d)}
+.main{min-height:54px;border:0;border-radius:12px;background:#fff;color:var(--dark);font-weight:700;font-size:19px;padding:0 24px}.main:disabled{background:var(--line);color:var(--soft)}
+.ghost{min-height:44px;border:1px solid var(--line);border-radius:10px;background:none;padding:0 14px}
+input{min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--dark);padding:0 14px;font-size:18px;width:100%}
+#err{background:var(--b);color:var(--dark);font-weight:700;padding:10px 16px}
+
+body{display:flex;flex-direction:column}h1{font-size:clamp(36px,5vw,64px);line-height:1.02}
+nav{display:flex;gap:10px;padding:10px 16px;align-items:center}nav i,.bar i{flex:1}
+#lobby{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:0}#lobby .pic{overflow:hidden;position:relative;min-height:180px}#lobby .pic img{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(16px)}#zufall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}#zufall p{grid-column:1/-1;color:var(--soft)}#zufall label{display:grid;gap:4px;font-size:15px}select{font:inherit;font-size:17px;color:#fff;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--dark);padding:0 8px;width:100%}.text{border:0;background:none;text-decoration:underline;padding:0;min-height:32px}@media(max-width:1200px){#zufall{grid-template-columns:repeat(2,minmax(0,1fr))}}#wahl{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0}#wahl button{min-height:48px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:none;font-weight:700}#wahl [aria-pressed=true]{background:var(--b);color:var(--dark);border-color:var(--b)}
+#lobby .txt{padding:18px clamp(16px,3vw,52px);display:flex;flex-direction:column;gap:14px;justify-content:center}
+.scan{display:flex;gap:24px;align-items:center;flex-wrap:wrap}#qr{background:#fff;border-radius:16px;padding:12px;width:clamp(170px,30vh,300px);flex:none}#lobby h1{font-size:clamp(30px,5vh,56px)}#qr svg{display:block;width:100%;height:auto}
+#gc{font-size:56px;font-weight:700;letter-spacing:.1em;line-height:1.1}.scan p{overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button,.chips span{border-radius:22px;min-height:40px;padding:6px 16px;background:var(--dark);border:0;font-weight:700}.chips .y{background:#fff;color:var(--dark)}
+@media(max-width:800px){#lobby{grid-template-columns:minmax(0,1fr)}}
+#round{flex:1;display:flex;flex-direction:column;min-height:0}#photo{flex:1;min-height:240px;position:relative;background:var(--dark)}#photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#clock{position:absolute;top:14px;right:14px;min-width:76px;height:76px;border-radius:38px;background:var(--bg);display:grid;place-items:center;font-size:36px;font-weight:700}#clock.end{background:var(--a);color:var(--dark)}
+#fact{padding:12px 16px 0;font-size:clamp(17px,1.5vw,21px)}#fact strong{display:block;font-size:1.35em;line-height:1.15}#fact small{font-size:13px;color:var(--soft)}#fact a{color:inherit}
+#ans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:12px 16px}@media(max-width:1000px){#ans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.o{border-radius:12px;color:var(--dark);font-weight:700;font-size:clamp(17px,1.8vw,26px);line-height:1.12;padding:12px 14px;display:flex;gap:12px;align-items:center}.o b{font-size:1.6em}.o small{display:block;font-size:16px;font-weight:500;margin-top:4px;overflow-wrap:anywhere}
+.done .o{opacity:.45}.done .o.ok{opacity:1;box-shadow:inset 0 0 0 5px #fff}
+.bar{display:flex;flex-wrap:wrap;gap:10px;padding:0 16px 14px;align-items:center}#who{padding:0 16px 10px}#who span{min-height:0;padding:3px 12px;font-size:15px}
+#end{width:100%;max-width:1000px;margin:auto;padding:24px 16px 48px;display:grid;gap:18px}
+.p{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.p>b{font-size:28px}.p strong{font-size:22px;overflow-wrap:anywhere}.p .t{height:12px;border-radius:6px;background:var(--dark);margin-top:6px}.p .t span{display:block;height:100%;border-radius:6px;background:var(--c)}.p.eins .t span{background:var(--b)}
+</style></head><body><div id="err" role="alert" hidden></div>
+<nav><strong id="nt">Wo ist das?</strong><i></i><button class="ghost" id="board" hidden>Zwischenstand</button><button class="ghost" id="reset" hidden>Neues Spiel</button><button class="ghost" id="full">Vollbild</button></nav>
+<section id="lobby"><div class="pic"><img id="tease" alt=""></div><div class="txt"><h1>Wo ist das?</h1>
+<div id="wahl" role="group" aria-label="Spiel auswählen"></div>
+<div id="zufall" hidden><label for="zn">Fotos<select id="zn"><option value="5">5</option><option value="7">7</option><option value="10" selected>10</option><option value="15">15</option></select></label><label for="zt">Gebiet<select id="zt"><option value="alles">Alles</option><option value="welt">Weltweit</option><option value="de">Deutschland</option></select></label><label for="za">Fragen<select id="za"><option value="alles">Alle</option><option value="ort">Orte</option><option value="stadt">Städte</option></select></label><label for="zs">Niveau<select id="zs"><option value="mix">Gemischt</option><option value="1">Leicht</option><option value="2">Mittel</option><option value="3">Schwer</option></select></label><p><span id="zi"></span> <button class="text" id="zr">Gespielte zurücksetzen</button></p></div>
+<div class="scan"><div id="qr"></div><div><p>QR-Code scannen oder öffnen:</p><p><strong id="url"></strong></p><div id="gc">····</div><button class="main" id="play" disabled>Los geht’s</button></div></div>
+<p id="cnt" role="status">Verbinde …</p><div class="chips" id="pl"></div></div></section>
+<section id="round" hidden><div id="photo"><img id="im" alt=""><div id="clock" hidden></div></div><div id="fact" hidden></div><div id="ans"></div><div class="chips" id="who"></div>
+<div class="bar"><strong id="rn"></strong><span id="vc" role="status"></span><i></i><button class="ghost" id="time">30 Sekunden starten</button><button class="main" id="next"></button></div></section>
+<section id="end" hidden><h1 id="et"></h1><div id="list"></div><p id="tie" hidden></p><div><button class="main" id="back" hidden>Zurück zum Foto</button> <button class="main" id="again" hidden>Nächstes Spiel wählen</button></div></section>
+<script src="../handy/lib/firebase-app-compat.js"></script><script src="../handy/lib/firebase-auth-compat.js"></script><script src="../handy/lib/firebase-database-compat.js"></script>
+<script src="../handy/config.js"></script><script src="../handy/lib/start.js"></script><script src="qrcode.js"></script><script src="fragen.js"></script><script src="sammlung.js"></script><script src="zufall.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),L='ABCD',K='wo-ist-das-spiel',esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let db,uid,G='',S={phase:'lobby',r:'0'},pl={},vo={},off=0,ref,arm=false,board=false,tieOpen=false,stops=[],satz='zufall';
+const lies=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},merk=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const ZUF={id:'zufall',name:'Zufallsspiel',fragen:[],stich:'',loesung:'',...lies('wo-ist-das-zufall',{})};SPIELE.unshift(ZUF);
+let Q=ZUF.fragen,laedt=false,gespielt=lies('wo-ist-das-gespielt',[]);
+const wahl=()=>({anzahl:+$('zn').value,thema:$('zt').value,art:$('za').value,niveau:$('zs').value});
+const spiel=()=>SPIELE.find(x=>x.id===satz)||SPIELE[0],setSatz=id=>{satz=id;satz=spiel().id;Q=spiel().fragen;Q.forEach(q=>{new Image().src=q.bild})};
+const err=t=>{$('err').textContent=t;$('err').hidden=!t},bad=e=>err(fehlerText(e).replace(/^Fehler: (?=In |config)/,''));
+const now=()=>Date.now()+off,votes=r=>vo[r]||{};
+// Punkte: 1 pro richtigem, bereits aufgelöstem Foto
+const rank=phase=>{const bis=+S.r+(phase==='loesung'||phase==='ende'?1:0),l=Object.entries(pl).map(([u,n])=>({u,n,x:Q.slice(0,bis).filter((q,r)=>votes(r)[u]===q.k).length})).sort((a,b)=>b.x-a.x||a.n.localeCompare(b.n));l.forEach(p=>p.p=1+l.filter(q=>q.x>p.x).length);return l};
+const put=(r,phase,x={})=>{board=false;const s={phase,satz,r:String(r),n:Q.length,o:Q[r].o,...x};if(phase==='loesung'||phase==='ende'){const l=rank(phase);s.l=Q[r].k;s.alle=l.length;s.punkte=Object.fromEntries(l.map(p=>[p.u,{x:p.x,p:p.p}]))}return ref.child('stand').set(s).catch(bad)};
+function draw(){
+ const ph=S.phase,r=+S.r,q=Q[r],n=Object.keys(pl).length,end=ph==='ende'||board;
+ $('lobby').hidden=ph!=='lobby';$('round').hidden=ph==='lobby'||end;$('end').hidden=!end||ph==='lobby';$('reset').hidden=!G;$('board').hidden=ph==='lobby'||end;$('nt').textContent=G?'Wo ist das? '+spiel().name+', Code '+G:'Wo ist das?';
+ if(ph==='lobby'){$('wahl').innerHTML=SPIELE.map(x=>`<button data-id="${x.id}" aria-pressed="${x.id===satz}">${x.name}</button>`).join('');$('zufall').hidden=satz!=='zufall';if(satz==='zufall'){const l=ZUFALL.passend(wahl()),neu=l.filter(e=>!gespielt.includes(e.id)).length;$('zi').textContent=`${l.length} Fragen passen, ${neu} davon habt ihr noch nicht gespielt.`;$('zr').hidden=!gespielt.length}const te=satz==='zufall'?'img/welt2/3.jpg':Q[0].bild;if($('tease').getAttribute('src')!==te)$('tease').src=te;if(!G)return;$('cnt').textContent=n?(n===1?'1 Person ist dabei. ':n+' Leute sind dabei. ')+'Klick auf einen Namen entfernt ihn.':'Noch niemand dabei.';$('pl').innerHTML=Object.entries(pl).map(([u,x])=>`<button data-u="${esc(u)}" title="Entfernen">${esc(x)}</button>`).join('');$('play').disabled=!n||laedt;$('play').textContent=laedt?'Fotos werden geladen …':'Los geht’s';return}
+ if(!q){$('lobby').hidden=$('round').hidden=$('end').hidden=true;return err('Dieses Zufallsspiel lässt sich hier nicht fortsetzen. Klick auf „Neues Spiel“.')}
+ if(end){const l=rank(ph),m=board&&ph!=='ende';$('et').textContent=m?'Zwischenstand':'Rangliste';$('back').hidden=!m;$('again').hidden=m;
+  $('list').innerHTML=l.map(p=>`<div class="p ${p.p===1?'eins':''}"><b>${p.p}</b><div><strong>${esc(p.n)}</strong><div class="t"><span style="width:${p.x/Q.length*100}%"></span></div></div><b>${p.x}</b></div>`).join('');
+  const t=!m&&l.length>1&&l[1].p===1;$('tie').hidden=!t;if(t)$('tie').innerHTML='<strong>Gleichstand! Stichfrage:</strong> '+spiel().stich+' Wer am nächsten dran ist, gewinnt. '+(tieOpen?`<strong>Lösung: ${spiel().loesung}</strong>`:'<button class="ghost" id="tk">Lösung zeigen</button>');return}
+ const d=ph==='loesung',v=votes(r),a=Object.keys(pl).filter(u=>u in v).length,src=q.bild;if($('im').getAttribute('src')!==src)$('im').src=src;$('im').alt=d?q.t:'Foto '+(r+1);
+ $('ans').className=d?'done':'';$('ans').innerHTML=q.o.map((t,i)=>`<div class="o k${i} ${d&&i===q.k?'ok':''}"><b>${L[i]}</b><span>${t}${d?`<small>${esc(Object.keys(pl).filter(u=>v[u]===i).map(u=>pl[u]).join(', '))||'Niemand'}</small>`:''}</span></div>`).join('');
+ $('fact').hidden=!d;if(d)$('fact').innerHTML=`<strong>${L[q.k]}: ${q.t}</strong>${q.f} <small>${q.q}</small>`;
+ $('who').hidden=d;$('who').innerHTML=Object.entries(pl).map(([u,x])=>`<span class="${u in v?'y':''}">${esc(x)}</span>`).join('');
+ $('rn').textContent=(q.frage||'Wo ist das?')+' Foto '+(r+1)+' von '+Q.length;$('vc').textContent=d?'':ph==='zu'?`Zeit abgelaufen, ${a} von ${n} Antworten`:n&&a===n?'Alle haben abgestimmt':`${a} von ${n} haben abgestimmt`;
+ $('time').hidden=ph!=='frage'||!!S.bis;$('next').textContent=!d?'Auflösen':r<Q.length-1?'Nächstes Foto':'Zur Rangliste'}
+setInterval(()=>{const c=$('clock'),on=S.phase==='frage'&&S.bis;c.hidden=!on;if(!on)return;const l=Math.ceil((S.bis-now())/1000);c.textContent=Math.max(l,0);c.className=l<=5?'end':'';if(l<=0){S.bis=0;put(+S.r,'zu')}},200);
+const step=()=>{const r=+S.r;if(S.phase==='lobby')return;if(S.phase!=='loesung')put(r,'loesung');else if(r<Q.length-1)put(r+1,'frage');else put(r,'ende')};
+function open(g){stops.forEach(f=>f());stops=[];G=g;pl={};vo={};S={phase:'lobby',r:'0'};board=tieOpen=false;try{localStorage.setItem(K,g)}catch{}ref=db.ref('spiele/'+g);
+ for(const[k,fn]of[['stand',x=>{if(x&&x.phase!=='neu'){S=x;if(x.satz&&x.satz!==satz)setSatz(x.satz)}}],['spieler',x=>pl=x||{}],['stimmen',x=>vo=x||{}]]){const c=ref.child(k),h=c.on('value',s=>{fn(s.val());draw()},bad);stops.push(()=>c.off('value',h))}
+ const base=typeof HANDY_ADRESSE==='string'&&HANDY_ADRESSE||`https://${firebaseConfig.projectId}.web.app`,qr=qrcode(0,'M');qr.addData(base+'/#'+g);qr.make();$('qr').innerHTML=qr.createSvgTag({cellSize:4,margin:4,scalable:true});$('url').textContent=base.replace('https://','');$('gc').textContent=g;draw()}
+async function create(){const Z='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';for(let i=0;;i++){const g=Array.from(crypto.getRandomValues(new Uint8Array(4)),b=>Z[b%32]).join('');try{await db.ref(`spiele/${g}/host`).set(uid)}catch(e){if(i>3)throw e;continue}await db.ref(`spiele/${g}/stand`).set({phase:'lobby',r:'0',satz});return g}}
+$('play').onclick=async()=>{if(satz!=='zufall')return put(0,'frage');if(laedt)return;laedt=true;err('');draw();
+ try{const g=await ZUFALL.spiel(wahl(),gespielt);Object.assign(ZUF,g);Q=ZUF.fragen;merk('wo-ist-das-zufall',g);const ids=Q.map(q=>q.id);gespielt=gespielt.filter(i=>!ids.includes(i)).concat(ids);merk('wo-ist-das-gespielt',gespielt);laedt=false;await put(0,'frage')}catch(e){laedt=false;err(e instanceof TypeError?'Wikipedia ist gerade nicht erreichbar. Prüfe die Internetverbindung und versuch es noch einmal.':e.message);draw()}};
+for(const[i,k]of[['zn','anzahl'],['zt','thema'],['za','art'],['zs','niveau']]){const w=lies('wo-ist-das-wahl',{});if(w[k])$(i).value=w[k];$(i).onchange=()=>{merk('wo-ist-das-wahl',wahl());draw()}}
+$('zr').onclick=()=>{gespielt=[];merk('wo-ist-das-gespielt',[]);draw()};$('next').onclick=step;$('time').onclick=()=>put(+S.r,'frage',{bis:now()+30000});
+$('pl').onclick=e=>{const u=e.target.dataset.u;if(u)ref.child('spieler/'+u).remove().catch(bad)};
+$('board').onclick=()=>{board=true;draw()};$('back').onclick=()=>{board=false;draw()};$('tie').onclick=e=>{if(e.target.id==='tk'){tieOpen=true;draw()}};
+$('full').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();p?.catch(()=>{})};
+const neu=async()=>{try{const alt=ref,g=await create();await alt.child('stand').set({phase:'neu',r:'0',g});open(g)}catch(e){bad(e)}};
+$('wahl').onclick=e=>{const id=e.target.dataset.id;if(!id||S.phase!=='lobby'||laedt)return;setSatz(id);draw();if(G)ref.child('stand').set({phase:'lobby',r:'0',satz}).catch(bad)};
+$('again').onclick=()=>{if(satz!=='zufall')setSatz(SPIELE[(SPIELE.indexOf(spiel())+1)%SPIELE.length].id);neu()};
+$('reset').onclick=()=>{const b=$('reset');if(!arm){arm=true;b.textContent='Wirklich neu starten?';setTimeout(()=>{arm=false;b.textContent='Neues Spiel'},4000);return}arm=false;b.textContent='Neues Spiel';neu()};
+addEventListener('keydown',e=>{if(e.target.closest('button,a,input'))return;if(S.phase!=='lobby'&&!board&&e.key==='ArrowRight')step()});document.addEventListener('click',e=>e.target.closest('button')?.blur());
+setSatz(satz);draw();
+verbinden().then(async c=>{db=c.db;uid=c.uid;db.ref('.info/serverTimeOffset').on('value',s=>off=s.val()||0);let t=0;db.ref('.info/connected').on('value',v=>{clearTimeout(t);if(v.val())err('');else t=setTimeout(()=>err('Keine Verbindung zu Firebase. Ich versuche es weiter.'),6000)});
+ let g=null;try{g=localStorage.getItem(K)}catch{}if(g&&(await db.ref(`spiele/${g}/host`).once('value')).val()!==uid)g=null;open(g||await create())}).catch(e=>{$('cnt').textContent='Nicht verbunden.';bad(e)});
+}
+</script></body></html>

@@ -1,0 +1,33 @@
+WO IST DAS?
+
+Alles ist eingerichtet: Firebase-Projekt "wo-ist-das-quiz", Handyseite https://wo-ist-das-quiz.web.app
+Der Ordner muss zusammenbleiben, denn die Spielleitung nutzt auch Dateien aus "handy".
+
+SPIELEN
+   Online: https://maximilianslowik.github.io/wo-ist-das/ öffnen. Oder aus dem Ordner:
+   spielleitung/index.html doppelklicken (am besten in Chrome).
+   Oben das Spiel wählen: Zufallsspiel, Weltweit 1, Weltweit 2, Deutschland oder Polen.
+   Alle scannen den QR-Code und geben ihren Namen ein. "Los geht's" klicken.
+   "Auflösen" zeigt die Lösung und verteilt die Punkte. Pfeil rechts blättert ebenfalls weiter.
+   Laptop und Handys brauchen Internet, aber nicht dasselbe WLAN.
+
+   Nach der Rangliste auf "Nächstes Spiel wählen" klicken. Die Handys wechseln von selbst mit.
+
+ZUFALLSSPIEL
+   Zieht aus 500 Fragen (400 weltweit, 100 Deutschland). Anzahl, Gebiet, Art und Niveau sind einstellbar.
+   Schon gespielte Fotos kommen erst wieder, wenn alle passenden dran waren. Das merkt sich der Browser.
+   Fotos und Fakten werden beim Start live von Wikimedia und Wikipedia geladen.
+   Neue Einträge: eine Zeile in spielleitung/sammlung.js ergänzen, der Aufbau steht oben in der Datei.
+
+FRAGEN ÄNDERN
+   spielleitung/fragen.js bearbeiten, neue Fotos in den passenden Ordner in spielleitung/img legen.
+   Erneutes Hochladen ist dafür nicht nötig.
+
+HINWEIS
+   Namen und Antworten bleiben in der Datenbank, bis du sie löschst:
+   Realtime Database > Daten > Eintrag "spiele" entfernen.
+
+HANDYSEITE ODER REGELN ÄNDERN
+   Nur dafür ist erneutes Hochladen nötig. Mit Node.js im Terminal in diesem Ordner:
+      npx firebase-tools login
+      npx firebase-tools deploy --project wo-ist-das-quiz
