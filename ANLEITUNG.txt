@@ -6,21 +6,21 @@ Der Ordner muss zusammenbleiben, denn die Spielleitung nutzt auch Dateien aus "h
 SPIELEN
    Online: https://maximilianslowik.github.io/wo-ist-das/ öffnen. Oder aus dem Ordner:
    spielleitung/index.html doppelklicken (am besten in Chrome).
-   Oben das Spiel wählen: Zufallsspiel, Weltweit 1, Weltweit 2, Deutschland oder Polen.
+   Anzahl der Fotos, Gebiet, Art der Fragen und Niveau einstellen.
    Alle scannen den QR-Code und geben ihren Namen ein. "Los geht's" klicken.
    "Auflösen" zeigt die Lösung und verteilt die Punkte. Pfeil rechts blättert ebenfalls weiter.
    Laptop und Handys brauchen Internet, aber nicht dasselbe WLAN.
 
-   Nach der Rangliste auf "Nächstes Spiel wählen" klicken. Die Handys wechseln von selbst mit.
+   Nach der Rangliste auf "Nächstes Spiel" klicken. Die Handys wechseln von selbst mit.
 
-ZUFALLSSPIEL
+DIE FRAGEN
    Zieht aus 500 Fragen (400 weltweit, 100 Deutschland). Anzahl, Gebiet, Art und Niveau sind einstellbar.
    Schon gespielte Fotos kommen erst wieder, wenn alle passenden dran waren. Das merkt sich der Browser.
    Fotos und Fakten werden beim Start live von Wikimedia und Wikipedia geladen.
    Neue Einträge: eine Zeile in spielleitung/sammlung.js ergänzen, der Aufbau steht oben in der Datei.
 
 FRAGEN ÄNDERN
-   spielleitung/fragen.js bearbeiten, neue Fotos in den passenden Ordner in spielleitung/img legen.
+   30 der 500 Fragen stehen mit eigenen Fotos in spielleitung/fragen.js. Neue Fotos in den passenden Ordner in spielleitung/img legen.
    Erneutes Hochladen ist dafür nicht nötig.
 
 NACH DEM SPIELEN

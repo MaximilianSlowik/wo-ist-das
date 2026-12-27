@@ -12,8 +12,8 @@ Achtung: Die Lösungen stehen in diesem Repository.
 | Ordner oder Datei | Inhalt |
 |---|---|
 | `spielleitung/` | Bildschirm mit Fotos, Countdown, Auflösung und Rangliste |
-| `spielleitung/fragen.js` | Die vier festen Spiele |
-| `spielleitung/sammlung.js` | Sammlung für das Zufallsspiel |
+| `spielleitung/fragen.js` | Fragen mit eigenen Fotos, 30 davon sind Teil der Sammlung |
+| `spielleitung/sammlung.js` | Übrige Sammlung, Fotos live von Wikimedia |
 | `handy/` | Abstimmseite, liegt auf Firebase Hosting |
 | `database.rules.json` | Zugriffsregeln der Firebase Realtime Database |
 
@@ -21,4 +21,4 @@ Achtung: Die Lösungen stehen in diesem Repository.
 
 ## Bildnachweise
 
-Die Fotos stammen von Wikimedia Commons. Urheber und Lizenz stehen im Spiel bei jeder Auflösung und für die festen Spiele in `spielleitung/fragen.js`. Die Fakten im Zufallsspiel sind gekürzte Auszüge aus der deutschsprachigen Wikipedia (CC BY-SA 4.0).
+Die Fotos stammen von Wikimedia Commons. Urheber und Lizenz stehen im Spiel bei jeder Auflösung und für die mitgelieferten Fotos in `spielleitung/fragen.js`. Die Fakten im Spiel sind gekürzte Auszüge aus der deutschsprachigen Wikipedia (CC BY-SA 4.0).
