@@ -23,9 +23,10 @@ FRAGEN ÄNDERN
    spielleitung/fragen.js bearbeiten, neue Fotos in den passenden Ordner in spielleitung/img legen.
    Erneutes Hochladen ist dafür nicht nötig.
 
-HINWEIS
-   Namen und Antworten bleiben in der Datenbank, bis du sie löschst:
-   Realtime Database > Daten > Eintrag "spiele" entfernen.
+NACH DEM SPIELEN
+   Unter der Rangliste auf "Spiel beenden und löschen" klicken und bestätigen.
+   Das entfernt die Namen und Antworten aller Spiele, die in diesem Browser gestartet wurden.
+   Ohne den Knopf bleibt alles gespeichert. Von Hand: Realtime Database > Daten > "spiele" entfernen.
 
 HANDYSEITE ODER REGELN ÄNDERN
    Nur dafür ist erneutes Hochladen nötig. Mit Node.js im Terminal in diesem Ordner:
